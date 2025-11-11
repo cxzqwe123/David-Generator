@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Какой ты Давид Пидоренко сегодня</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #00d9ff;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.2;
+            transition: opacity 0.5s ease;
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 217, 255, 0.1) 0%, rgba(10, 10, 10, 0.95) 100%);
+            z-index: -1;
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        .container {
+            background: rgba(15, 15, 25, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 
+                0 0 60px rgba(0, 217, 255, 0.3),
+                inset 0 0 30px rgba(0, 217, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 217, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            color: #00d9ff;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .content {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .logo-container {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(0, 100, 150, 0.2));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 0 30px rgba(0, 217, 255, 0.3),
+                inset 0 0 20px rgba(0, 217, 255, 0.1);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(from 0deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-container img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.5));
+        }
+
+        .nickname-section {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .nickname-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #00d9ff;
+            text-shadow: 0 0 15px rgba(0, 217, 255, 0.7);
+        }
+
+        .quote-section {
+            background: rgba(0, 217, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #00d9ff;
+            box-shadow: inset 0 0 20px rgba(0, 217, 255, 0.1);
+        }
+
+        .quote-item {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #80e5ff;
+        }
+
+        .quote-item strong {
+            color: #00d9ff;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #00a0c0, #00d9ff);
+            color: #001a20;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+            width: 100%;
+            box-shadow: 
+                0 5px 25px rgba(0, 217, 255, 0.4),
+                inset 0 0 10px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 30px rgba(0, 217, 255, 0.6),
+                inset 0 0 15px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, #00b8d4, #00ffff);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .content {
+                flex-direction: column;
+            }
+
+            .logo-container {
+                width: 150px;
+                height: 150px;
+            }
+
+            .logo-container img {
+                width: 130px;
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img id="backgroundImage" class="background-image" src="" alt="">
+    <div class="background-overlay"></div>
+    <div class="grid-overlay"></div>
+    
+    <div class="container">
+        <h1>Какой ты Давид Пидоренко сегодня</h1>
+
+        <div class="content">
+            <div class="logo-container">
+                <img src="15.jpg" alt="MAXIMIRONHUB" id="logo">
+            </div>
+            
+            <div class="nickname-section">
+                <h2 class="nickname-title" id="nickname">легендарный геймер</h2>
+                
+                <div class="quote-section">
+                    <div class="quote-item" id="quote">
+                        <strong>задротище подвальный</strong> - сидит сутками в своей берлоге, забыл когда последний раз душ принимал. Мамка кричит ужин готов, а он: "Щас рейд закончу!" - уже 6 часов прошло, дебил.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="generate-btn" onclick="generate()">СГЕНЕРИРОВАТЬ</button>
+    </div>
+
+    <script>
+        // Укажите названия ваших фотографий (они должны быть в той же папке, что и этот HTML файл)
+        const backgroundImages = [
+            '1.jpg',
+            '2.jpg',
+            '3.jpg',
+            '4.jpg',
+            '5.jpg',
+            '6.jpg',
+            '7.jpg',
+            '8.jpg',
+            '9.jpg',
+            '10.jpg',
+            '11.jpg',
+            '12.jpg',
+            '13.jpg',
+            '14.jpg'
+        ];
+
+        let currentImageIndex = 0;
+
+        function changeBackground() {
+            currentImageIndex = (currentImageIndex + 1) % backgroundImages.length;
+            const img = document.getElementById('backgroundImage');
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = backgroundImages[currentImageIndex];
+                img.style.opacity = '0.2';
+            }, 500);
+        }
+
+        // Смена фона каждые 3 секунды
+        setInterval(changeBackground, 3000);
+
+        // Установка первого фона при загрузке
+        document.getElementById('backgroundImage').src = backgroundImages[0];
+
+        const nicknames = [
+            // Фото 1
+            'задротище подвальный',
+            'нытик ноющий',
+            // Фото 2
+            'даун тарелочный',
+            'клоун позорный',
+            // Фото 3
+            'хипстер ебанутый',
+            'понтовщик нищий',
+            // Фото 4
+            'виртуозный долбоёб',
+            'задрот метавёрсный',
+            // Фото 5
+            'байкер диванный',
+            'шлемоносец конченый',
+            // Фото 6
+            'солдат картонный',
+            'генерал диванных войск',
+            // Фото 7
+            'блогер недоделанный',
+            'стример обосранный',
+            // Фото 8
+            'симп конченый',
+            'френдзоненный лох',
+            // Фото 9
+            'потный мешок',
+            'жиртрест вспотевший',
+            // Фото 10
+            'отказник ссыкливый',
+            'позёр армейский',
+            // Фото 11
+            'школьник переросший',
+            'задрот культурный',
+            // Фото 12
+            'подбородочник двойной',
+            'ракурсный лжец',
+            // Фото 13
+            'улыбочка фальшивая',
+            'оптимист поддельный',
+            // Фото 14
+            'эмо пососавший',
+            'псевдофилософ ебанутый'
+        ];
+
+        const quotes = [
+            // Фото 1
+            'Сидит сутками в своей берлоге, забыл когда последний раз душ принимал. Мамка кричит ужин готов, а он: "Щас рейд закончу!" - уже 6 часов прошло, дебил.',
+            'Вечно ноет в дискорде, что тиммейты говно, что лаги, что читеры. Сам при этом 0/15 выдаёт каждую катку, но виноваты все кроме него, петух.',
+            // Фото 2
+            'Настолько тупой, что думает это прикольно. Весь чат молчит от стыда за него, а он хихикает как дебил. Юмор уровня детсада, жалкое зрелище.',
+            'Пытается быть смешным, но получается просто жалко. Друзья делают вид что смешно из жалости, а за спиной ржут какой он мудак.',
+            // Фото 3
+            'Купил велик за бабкины деньги и теперь корчит из себя эко-активиста. Всем рассказывает про углеродный след, сам жрёт фастфуд каждый день, лицемер.',
+            'Выпендривается на фотках на улице, типа путешественник. На деле дальше района не выезжал, притворщик хреновый.',
+            // Фото 4
+            'Купил VR чтобы хоть как-то от реальности сбежать, потому что в жизни полный ноль. В виртуальном мире хоть кто-то, а так - никто.',
+            'Сидит в своих виртуальных мирах, потому что в реале друзей нет. Общается с ботами и думает это норма, печальное говно.',
+            // Фото 5
+            'Купил шлем для фоток, мотоцикла нет и не будет. Максимум на самокате катается, но выёбывается как гонщик MotoGP, смешной ублюдок.',
+            'Надел шлем в магазине и сделал селфи. Все думают крутой, а он даже права не сдал, пиздабол.',
+            // Фото 6
+            'Нарисовал себя военным, в жизни даже приседать не может 10 раз. От армии косил как последняя ссыкуха, а тут воин блять.',
+            'В интернете стратег и тактик, в реале не может даже с продавцом в магазине поспорить. Клавиатурный воин, жалкая пародия.',
+            // Фото 7
+            'Сделал себе лого думает теперь он инфлюенсер. Подписчиков 50 человек, половина боты, но понты космические, неудачник.',
+            'Стримит для 3 зрителей (мама, бабушка и бот), но ведёт себя как топ стример. Донатов нет, контента нет, есть только тупость.',
+            // Фото 8
+            'Это его "девушка" которая ему даже не отвечает. Он спамит ей сообщения, а она скринит друзьям и они ржут. Жалкий симпяра.',
+            'Год висит в френдзоне, покупает ей подарки, она его использует как кошелёк. Все видят что он лошара, кроме него самого.',
+            // Фото 9
+            'Только что вышел из душа первый раз за неделю, гордится этим. Запах от него все равно стоит, гигиена не его конёк, свинота.',
+            'Вспотел пока до холодильника дошёл. Думает выглядит сексуально, на деле как бомж после запоя, отвратительное зрелище.',
+            // Фото 10
+            'В форме стоит для фоток, на службу идти боится как огня. Придумает 100 отмазок лишь бы не служить, трус конченый.',
+            'Надел чужую форму для инсты, все думают он военный. На деле боится даже драки с школьниками, фейковый герой.',
+            // Фото 11
+            'Уже 20 лет, а смотрит мультики для детей. Инфантильный дебил, который не хочет взрослеть, вечный ребёнок-ублюдок.',
+            'Пошёл в кино один потому что друзей нет. Сидит жуёт попкорн и думает что проводит время охуенно, одинокий мудак.',
+            // Фото 12
+            'Снимает снизу чтобы подбородки видно не было. Жирный как свинья, но пытается выглядеть хорошо, бесполезно, жиртрест.',
+            'Нашёл один ракурс где не выглядит как говно и снимает только так. В жизни увидишь - не узнаешь, обманщик ебаный.',
+            // Фото 13
+            'Улыбается для фотки, внутри пустота и депрессия. Притворяется счастливым для инсты, а сам плачет по ночам, лицемерное говно.',
+            'Корчит из себя позитивчика, все знают что он нытик. Токсичный мудак который улыбается только на камеру, двуличный.',
+            // Фото 14
+            'Строит из себя мрачного и загадочного, на деле просто скучный. Думает выглядит круто, а выглядит как идиот, депрессивное нытьё.',
+            'Смотрит грустно в камеру, типа думает о вечном. На деле в голове ветер гуляет, пустота полная, придурок недоделанный.'
+        ];
+
+        function generate() {
+            const randomIndex = Math.floor(Math.random() * nicknames.length);
+            const nickname = nicknames[randomIndex];
+            const quote = quotes[randomIndex];
+
+            document.getElementById('nickname').textContent = nickname;
+            document.getElementById('quote').innerHTML = `<strong>${nickname}</strong> - ${quote}`;
+        }
+
+        // Генерация при загрузке страницы
+        generate();
+    </script>
+</body>
+</html>
